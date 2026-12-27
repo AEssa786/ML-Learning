@@ -71,96 +71,96 @@ max_features = Number of candidate features considered at each split
 n_jobs = parallel processing
 Then max_depth and random_state are the same
 """
-# model = RandomForestClassifier(
-#     n_estimators=100,
-#     random_state=42
-# )
-#
-# model.fit(x_train, y_train)
-#
-# classPredictions = model.predict(x_test)
-# probaPredictions = model.predict_proba(x_test)
-#
-# def evaluate(actual, predicted):
-#     truePositives = ((actual == 1) & (predicted == 1)).sum()
-#
-#     trueNegatives = ((actual == 0) & (predicted == 0)).sum()
-#
-#     falsePositives = (actual < predicted).sum()
-#
-#     falseNegatives = (actual > predicted).sum()
-#
-#     accuracy = (truePositives + trueNegatives) / (len(actual))
-#     print(f"Accuracy: {accuracy}")
-#
-#     precision = truePositives / (truePositives + falsePositives)
-#     print(f"Precision: {precision}")
-#
-#     # How many that were overdue did we predict
-#     recall = truePositives / (truePositives + falseNegatives)
-#     print(f"Recall: {recall}")
-#
-#     # Combination of precision and recall
-#     f1Score = 2 * ((precision * recall) / (precision + recall))
-#     print(f"F1 Score: {f1Score}")
-#
-# print("Test Stats:")
-# evaluate(y_test, classPredictions)
-#
-# print("\nTraining Stats:")
-# evaluate(y_train, model.predict(x_train))
-#
-# featureImportances = pd.Series(
-#     model.feature_importances_
-# ).sort_values(ascending=False)
-#
-# print(f"\nFeature Importances:\n{featureImportances}")
-#
-#
-# model5 = RandomForestClassifier(
-#     n_estimators=5,
-#     random_state=42
-# )
-#
-# model5.fit(x_train, y_train)
-#
-# classPredictions5 = model5.predict(x_test)
-# probaPredictions5 = model5.predict_proba(x_test)
-#
-# print("\n\nTest Stats 5:")
-# evaluate(y_test, classPredictions5)
-#
-# print("\nTraining Stats 5:")
-# evaluate(y_train, model5.predict(x_train))
-#
-# featureImportances5 = pd.Series(
-#     model5.feature_importances_
-# ).sort_values(ascending=False)
-#
-# print(f"\nFeature Importances 5:\n{featureImportances5}")
-#
-#
-# model20 = RandomForestClassifier(
-#     n_estimators=20,
-#     random_state=42
-# )
-#
-# model20.fit(x_train, y_train)
-#
-# classPredictions20 = model20.predict(x_test)
-# probaPredictions20 = model20.predict_proba(x_test)
-#
-# print("\n\nTest Stats 20:")
-# evaluate(y_test, classPredictions20)
-#
-# print("\nTraining Stats 20:")
-# evaluate(y_train, model20.predict(x_train))
-#
-# featureImportances20 = pd.Series(
-#     model20.feature_importances_
-# ).sort_values(ascending=False)
-#
-# print(f"\nFeature Importances 5:\n{featureImportances20}")
+model = RandomForestClassifier(
+    n_estimators=100,
+    random_state=42
+)
+
+model.fit(x_train, y_train)
+
+classPredictions = model.predict(x_test)
+probaPredictions = model.predict_proba(x_test)
+
+def evaluate(actual, predicted):
+    truePositives = ((actual == 1) & (predicted == 1)).sum()
+
+    trueNegatives = ((actual == 0) & (predicted == 0)).sum()
+
+    falsePositives = (actual < predicted).sum()
+
+    falseNegatives = (actual > predicted).sum()
+
+    accuracy = (truePositives + trueNegatives) / (len(actual))
+    print(f"Accuracy: {accuracy}")
+
+    precision = truePositives / (truePositives + falsePositives)
+    print(f"Precision: {precision}")
+
+    # How many that were overdue did we predict
+    recall = truePositives / (truePositives + falseNegatives)
+    print(f"Recall: {recall}")
+
+    # Combination of precision and recall
+    f1Score = 2 * ((precision * recall) / (precision + recall))
+    print(f"F1 Score: {f1Score}")
+
+print("Test Stats:")
+evaluate(y_test, classPredictions)
+
+print("\nTraining Stats:")
+evaluate(y_train, model.predict(x_train))
+
+featureImportances = pd.Series(
+    model.feature_importances_
+).sort_values(ascending=False)
+
+print(f"\nFeature Importances:\n{featureImportances}")
+
+
+model5 = RandomForestClassifier(
+    n_estimators=5,
+    random_state=42
+)
+
+model5.fit(x_train, y_train)
+
+classPredictions5 = model5.predict(x_test)
+probaPredictions5 = model5.predict_proba(x_test)
+
+print("\n\nTest Stats 5:")
+evaluate(y_test, classPredictions5)
+
+print("\nTraining Stats 5:")
+evaluate(y_train, model5.predict(x_train))
+
+featureImportances5 = pd.Series(
+    model5.feature_importances_
+).sort_values(ascending=False)
+
+print(f"\nFeature Importances 5:\n{featureImportances5}")
+
+
+model20 = RandomForestClassifier(
+    n_estimators=20,
+    random_state=42
+)
+
+model20.fit(x_train, y_train)
+
+classPredictions20 = model20.predict(x_test)
+probaPredictions20 = model20.predict_proba(x_test)
+
+print("\n\nTest Stats 20:")
+evaluate(y_test, classPredictions20)
+
+print("\nTraining Stats 20:")
+evaluate(y_train, model20.predict(x_train))
+
+featureImportances20 = pd.Series(
+    model20.feature_importances_
+).sort_values(ascending=False)
+
+print(f"\nFeature Importances 5:\n{featureImportances20}")
 
 """
 In the above exercise, 20 and 100 tree forests performed identically, so at some point
