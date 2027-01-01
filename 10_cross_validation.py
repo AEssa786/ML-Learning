@@ -213,3 +213,46 @@ scores["test_recall"],
 scores["test_neg_log_loss"],
 scores["fit_time"],
 scores["score_time"]}")
+
+print("\n\nUsing the Built in Method:\n")
+
+newRows = []
+
+count = 0
+
+#Build in method trains algorithms on the different folds automatically
+for algorithm in models:
+    model = clone(algorithm)
+
+    scores = cross_validate(
+        model,
+        x,
+        y,
+        cv=kf,
+        scoring=[
+            "accuracy",
+            "f1",
+            "precision",
+            "recall",
+            "neg_log_loss"
+        ]
+    )
+
+    model_name = (
+        algorithm.steps[-1][1].__class__.__name__
+        if hasattr(algorithm, "steps")
+        else algorithm.__class__.__name__
+    )
+
+    newRows.append({
+        "Model": model_name,
+        "Mean Accuracy": scores["test_accuracy"].mean(),
+        "Accuracy Std": scores["test_accuracy"].std(),
+        "Mean F1": scores["test_f1"].mean(),
+        "F1 Std": scores["test_f1"].std(),
+        "Mean Log Loss": -scores["test_neg_log_loss"].mean(),
+        "Log Loss Std": scores["test_neg_log_loss"].std()
+    })
+
+newResults = pd.DataFrame(newRows)
+print(newResults)
